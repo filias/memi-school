@@ -32,3 +32,9 @@ Check every new card's picture by eye before publishing it.
     uv sync
     MEMI_WARM_UP=0 uv run python -m memi_school.app   # http://localhost:8094
     uv run pytest
+
+## Deployment
+
+On the memi server, once: `WEBHOOK_SECRET=... bash deploy/setup.sh` (service on
+port 8094, deploy webhook on 9018, Caddy block for escola.memi.games). After
+that every push to main deploys.
