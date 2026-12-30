@@ -9,9 +9,16 @@ import pytest
 from memi_engine import registry
 
 from memi_school.app import app
-from memi_school.categories import ciencias7, historia7, matematica7
+from memi_school.categories import (
+    ciencias7,
+    fisicoquimica7,
+    geografia7,
+    historia7,
+    matematica7,
+    visual7,
+)
 
-SUBJECTS = [historia7, ciencias7, matematica7]
+SUBJECTS = [historia7, ciencias7, matematica7, geografia7, fisicoquimica7, visual7]
 STATIC = pathlib.Path(__file__).resolve().parent.parent / "static"
 
 
@@ -36,7 +43,14 @@ def test_categories_and_pages():
     assert {"7ano:historia-7", "7ano:ciencias-naturais-7", "7ano:matematica-7"} <= keys
     client = app.test_client()
     assert client.get("/").status_code == 200
-    for slug in ("historia-7", "ciencias-naturais-7", "matematica-7"):
+    for slug in (
+        "historia-7",
+        "ciencias-naturais-7",
+        "matematica-7",
+        "geografia-7",
+        "fisico-quimica-7",
+        "educacao-visual-7",
+    ):
         assert client.get(f"/{slug}").status_code == 200, slug
 
 

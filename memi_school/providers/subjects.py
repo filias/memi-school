@@ -4,7 +4,14 @@ from urllib.parse import quote
 
 from memi_engine import CategoryProvider, images, register
 
-from memi_school.categories import ciencias7, historia7, matematica7
+from memi_school.categories import (
+    ciencias7,
+    fisicoquimica7,
+    geografia7,
+    historia7,
+    matematica7,
+    visual7,
+)
 
 WHO_OR_WHAT = "o que é?"
 
@@ -60,3 +67,6 @@ class SubjectProvider(CategoryProvider):
 register(SubjectProvider("7ano:historia-7", historia7))
 register(SubjectProvider("7ano:ciencias-naturais-7", ciencias7))
 register(SubjectProvider("7ano:matematica-7", matematica7))
+register(SubjectProvider("7ano:geografia-7", geografia7))
+register(SubjectProvider("7ano:fisico-quimica-7", fisicoquimica7))
+register(SubjectProvider("7ano:educacao-visual-7", visual7))

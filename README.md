@@ -11,7 +11,8 @@ the theme they're on.
 
 ## Subjects
 
-- **7.º ano**: História, Ciências Naturais, Matemática.
+- **7.º ano**: História, Geografia, Ciências Naturais, Físico-Química,
+  Matemática, Educação Visual.
 
 Each subject is one module in `memi_school/categories/`:
 

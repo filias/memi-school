@@ -17,4 +17,19 @@ DESCRIPTIONS = {
         "poliedros regulares e as fórmulas das áreas. Escolhe um tema para "
         "estudar só esse."
     ),
+    "7ano:geografia-7": (
+        "Revê a Geografia do 7.º ano com {count} imagens: mapas e projeções, "
+        "a rosa dos ventos, os climas e biomas, as grandes montanhas e rios "
+        "do mundo, o litoral e a ação humana no território."
+    ),
+    "7ano:fisico-quimica-7": (
+        "Revê a Físico-Química do 7.º ano com {count} imagens: o Universo e "
+        "os planetas, eclipses, o material de laboratório, a separação de "
+        "misturas e as fontes de energia."
+    ),
+    "7ano:educacao-visual-7": (
+        "Revê a Educação Visual do 7.º ano com {count} imagens: técnicas "
+        "como a aguarela e o vitral, a cor e a perspetiva, obras da "
+        "história da arte e da arte portuguesa."
+    ),
 }
