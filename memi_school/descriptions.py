@@ -32,4 +32,24 @@ DESCRIPTIONS = {
         "como a aguarela e o vitral, a cor e a perspetiva, obras da "
         "história da arte e da arte portuguesa."
     ),
+    "7ano:portugues-7": (
+        "Revê o Português do 7.º ano com {count} retratos: os autores dos "
+        "poemas, narrativas e peças que se leem, de Camões e Gil Vicente a "
+        "Pessoa, Sophia, Saramago e Mia Couto."
+    ),
+    "7ano:ingles-7": (
+        "Practise 7.º ano English with {count} pictures: the United Kingdom "
+        "and the United States, festivities, types of housing, sports and "
+        "food. Answers in English."
+    ),
+    "7ano:educacao-fisica-7": (
+        "Revê a Educação Física do 7.º ano com {count} imagens: jogos "
+        "coletivos, aparelhos de ginástica, provas de atletismo, raquetes, "
+        "combate, natação e os Jogos Olímpicos."
+    ),
+    "7ano:tic-7": (
+        "Revê as TIC do 7.º ano com {count} imagens: as peças do computador, "
+        "redes e internet, segurança digital e as ferramentas para criar e "
+        "programar."
+    ),
 }

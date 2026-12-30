@@ -67,3 +67,6 @@ FILES = {
     "Land art": "Spiral-jetty-from-rozel-point.png",
     "Janela do Capítulo de Tomar": "Casa do Capítulo, Convento de Cristo 81.jpg",
 }
+
+# Transparent pictures: shown on a white card.
+LIGHT = {"Cores primárias"}

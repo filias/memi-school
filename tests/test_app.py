@@ -11,14 +11,21 @@ from memi_engine import registry
 from memi_school.app import app
 from memi_school.categories import (
     ciencias7,
+    fisica7,
     fisicoquimica7,
     geografia7,
     historia7,
+    ingles7,
     matematica7,
+    portugues7,
+    tic7,
     visual7,
 )
 
-SUBJECTS = [historia7, ciencias7, matematica7, geografia7, fisicoquimica7, visual7]
+SUBJECTS = [
+    historia7, ciencias7, matematica7, geografia7, fisicoquimica7, visual7,
+    portugues7, ingles7, fisica7, tic7,
+]
 STATIC = pathlib.Path(__file__).resolve().parent.parent / "static"
 
 
@@ -50,6 +57,10 @@ def test_categories_and_pages():
         "geografia-7",
         "fisico-quimica-7",
         "educacao-visual-7",
+        "portugues-7",
+        "ingles-7",
+        "educacao-fisica-7",
+        "tic-7",
     ):
         assert client.get(f"/{slug}").status_code == 200, slug
 
@@ -58,3 +69,14 @@ def test_a_drawn_card_needs_no_network():
     card = registry.get("7ano:matematica-7").get_image("Relação de Euler")
     assert card["image"] == "/static/img/matematica/relacao-de-euler.svg"
     assert card["url"].startswith("https://pt.wikipedia.org/wiki/")
+
+
+def test_a_transparent_card_asks_for_a_light_card(monkeypatch):
+    from memi_engine import images
+
+    monkeypatch.setattr(
+        images, "get_commons_file_image", lambda f: {"image": "http://x/qr.svg"}
+    )
+    card = registry.get("7ano:tic-7").get_image("Código QR")
+    assert card["light_bg"] is True
+    assert card["url"] == "https://pt.wikipedia.org/wiki/C%C3%B3digo_QR"

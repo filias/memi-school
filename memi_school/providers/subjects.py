@@ -6,20 +6,27 @@ from memi_engine import CategoryProvider, images, register
 
 from memi_school.categories import (
     ciencias7,
+    fisica7,
     fisicoquimica7,
     geografia7,
     historia7,
+    ingles7,
     matematica7,
+    portugues7,
+    tic7,
     visual7,
 )
-
-WHO_OR_WHAT = "o que é?"
 
 
 class SubjectProvider(CategoryProvider):
     """A subject's cards: ``module.CARDS`` maps each answer to its theme, tag
-    and Portuguese Wikipedia article; ``module.FILES`` picks a Commons picture
-    where the article's own won't do. The themes are the category's filter."""
+    and Wikipedia article; ``module.FILES`` picks a Commons picture where the
+    article's own won't do. The themes are the category's filter.
+
+    Optional: ``module.WIKI_LANG`` (default ``"pt"``), the Wikipedia the
+    articles are in (Inglês reads English Wikipedia), and ``module.QUESTION``,
+    what the card asks (default "o que é?"; authors ask "quem é?").
+    """
 
     override_name = True
     tag_style = "plain"
@@ -30,6 +37,8 @@ class SubjectProvider(CategoryProvider):
         self.module = module
         # Drawn cards (formulas, figures) are dark ink on nothing: a white card.
         self.light_bg = hasattr(module, "drawn_image")
+        self.lang = getattr(module, "WIKI_LANG", "pt")
+        self.question = getattr(module, "QUESTION", None)
         self.items = list(module.CARDS)
         by_theme: dict[str, list[str]] = {}
         for item, (theme, _tag, _article) in module.CARDS.items():
@@ -40,25 +49,39 @@ class SubjectProvider(CategoryProvider):
     def _article(self, item: str) -> str:
         return self.module.CARDS[item][2]
 
+    def _article_url(self, item: str) -> str:
+        slug = quote(self._article(item).replace(" ", "_"))
+        return f"https://{self.lang}.wikipedia.org/wiki/{slug}"
+
     def get_image(self, item):
         article = self._article(item)
         drawn = getattr(self.module, "drawn_image", lambda _: None)(item)
         if drawn:
-            slug = quote(article.replace(" ", "_"))
-            return {
-                "name": item,
-                "image": drawn,
-                "url": f"https://pt.wikipedia.org/wiki/{slug}",
-            }
+            return {"name": item, "image": drawn, "url": self._article_url(item)}
         filename = getattr(self.module, "FILES", {}).get(item)
         if not filename:
-            return images.find_wikipedia_image(article, "pt")
-        found = images.get_commons_file_image(filename)
-        if found:
-            # "Saber mais" and the details panel: the article, not the file.
-            slug = quote(article.replace(" ", "_"))
-            found["url"] = f"https://pt.wikipedia.org/wiki/{slug}"
+            found = images.find_wikipedia_image(article, self.lang)
+        else:
+            found = images.get_commons_file_image(filename)
+            if found:
+                # "Saber mais" and the details panel: the article, not the file.
+                found = {**found, "url": self._article_url(item)}
+        if found and item in getattr(self.module, "LIGHT", ()):
+            # A transparent picture with black in it (a QR code, the Olympic
+            # rings): a white card, or the black vanishes into the dark one.
+            found = {**found, "light_bg": True}
         return found
+
+    def get_details(self, item):
+        if self.lang == "pt":
+            return super().get_details(item)
+        # Inglês: the English article itself. The engine would hand over its
+        # Portuguese edition (the game's language), and reading it in English
+        # is the point.
+        article = images.get_wikipedia_article(self._article(item), self.lang)
+        if not article or not article["intro"]:
+            return None
+        return {"text": article["intro"]}
 
     def get_tag(self, item):
         return self.module.CARDS[item][1]
@@ -70,3 +93,7 @@ register(SubjectProvider("7ano:matematica-7", matematica7))
 register(SubjectProvider("7ano:geografia-7", geografia7))
 register(SubjectProvider("7ano:fisico-quimica-7", fisicoquimica7))
 register(SubjectProvider("7ano:educacao-visual-7", visual7))
+register(SubjectProvider("7ano:portugues-7", portugues7))
+register(SubjectProvider("7ano:ingles-7", ingles7))
+register(SubjectProvider("7ano:educacao-fisica-7", fisica7))
+register(SubjectProvider("7ano:tic-7", tic7))
