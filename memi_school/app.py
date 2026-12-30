@@ -34,6 +34,11 @@ config = MemiConfig(
         {"name": "memi world", "url": "https://world.memi.games"},
         {"name": "memi portugal", "url": "https://pt.memi.games"},
         {"name": "memi lisboa", "url": "https://lx.memi.games"},
+        {"name": "memi slovensko", "url": "https://sk.memi.games"},
+        {"name": "memi united states", "url": "https://us.memi.games"},
+        {"name": "memi pyrenees", "url": "https://py.memi.games"},
+        {"name": "memi kraków", "url": "https://kr.memi.games"},
+        {"name": "memi romania", "url": "https://ro.memi.games"},
     ],
     label_related_sites="outros jogos memi",
     about_html="""
