@@ -1,0 +1,46 @@
+"""memi escola: every card has a picture source, and the pages load."""
+
+import os
+import pathlib
+
+os.environ.setdefault("MEMI_WARM_UP", "0")
+
+import pytest
+from memi_engine import registry
+
+from memi_school.app import app
+from memi_school.categories import ciencias7, historia7, matematica7
+
+SUBJECTS = [historia7, ciencias7, matematica7]
+STATIC = pathlib.Path(__file__).resolve().parent.parent / "static"
+
+
+@pytest.mark.parametrize("module", SUBJECTS, ids=lambda m: m.__name__)
+def test_every_card_has_a_known_theme(module):
+    for item, (theme, tag, article) in module.CARDS.items():
+        assert theme in module.THEMES, item
+        assert tag and article, item
+    for item in getattr(module, "FILES", {}):
+        assert item in module.CARDS, item
+
+
+def test_drawn_cards_are_drawn():
+    for item in [*matematica7.FORMULAS, *matematica7.DRAWN]:
+        assert item in matematica7.CARDS, item
+        path = STATIC / matematica7.drawn_image(item).removeprefix("/static/")
+        assert path.exists(), f"{item}: run scripts/draw_matematica.py"
+
+
+def test_categories_and_pages():
+    keys = set(registry.get_all())
+    assert {"7ano:historia-7", "7ano:ciencias-naturais-7", "7ano:matematica-7"} <= keys
+    client = app.test_client()
+    assert client.get("/").status_code == 200
+    for slug in ("historia-7", "ciencias-naturais-7", "matematica-7"):
+        assert client.get(f"/{slug}").status_code == 200, slug
+
+
+def test_a_drawn_card_needs_no_network():
+    card = registry.get("7ano:matematica-7").get_image("Relação de Euler")
+    assert card["image"] == "/static/img/matematica/relacao-de-euler.svg"
+    assert card["url"].startswith("https://pt.wikipedia.org/wiki/")

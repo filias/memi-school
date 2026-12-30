@@ -16,11 +16,11 @@ config = MemiConfig(
     title="memi escola",
     subtitle="estuda com imagens",
     description=(
-        "Quiz de imagens grátis para estudar o 7.º e o 8.º ano: História, "
-        "Ciências Naturais, Matemática e mais, tema a tema, segundo as "
-        "Aprendizagens Essenciais. Sem conta."
+        "Quiz de imagens grátis para estudar o 7.º ano: História, Ciências "
+        "Naturais e Matemática, tema a tema, segundo as Aprendizagens "
+        "Essenciais. Sem conta."
     ),
-    home_title="memi escola — estuda o 7.º e o 8.º ano com imagens",
+    home_title="memi escola — estuda o 7.º ano com imagens",
     category_title="{category} — quiz de imagens | {title}",
     category_description="{category}: {count} cartas para adivinhar de memória. {description}",
     category_intro="{count} cartas nesta categoria. Olha para cada imagem e tenta dizer o que é antes de revelares a resposta.",
@@ -90,6 +90,8 @@ config = MemiConfig(
         "7ano": "7.º ano",
         "8ano": "8.º ano",
         "historia-7": "história",
+        "ciencias-naturais-7": "ciências naturais",
+        "matematica-7": "matemática",
     },
 )
 

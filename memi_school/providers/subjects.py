@@ -4,7 +4,7 @@ from urllib.parse import quote
 
 from memi_engine import CategoryProvider, images, register
 
-from memi_school.categories import historia7
+from memi_school.categories import ciencias7, historia7, matematica7
 
 WHO_OR_WHAT = "o que é?"
 
@@ -21,6 +21,8 @@ class SubjectProvider(CategoryProvider):
     def __init__(self, key: str, module):
         self.key = key
         self.module = module
+        # Drawn cards (formulas, figures) are dark ink on nothing: a white card.
+        self.light_bg = hasattr(module, "drawn_image")
         self.items = list(module.CARDS)
         by_theme: dict[str, list[str]] = {}
         for item, (theme, _tag, _article) in module.CARDS.items():
@@ -33,6 +35,14 @@ class SubjectProvider(CategoryProvider):
 
     def get_image(self, item):
         article = self._article(item)
+        drawn = getattr(self.module, "drawn_image", lambda _: None)(item)
+        if drawn:
+            slug = quote(article.replace(" ", "_"))
+            return {
+                "name": item,
+                "image": drawn,
+                "url": f"https://pt.wikipedia.org/wiki/{slug}",
+            }
         filename = getattr(self.module, "FILES", {}).get(item)
         if not filename:
             return images.find_wikipedia_image(article, "pt")
@@ -48,3 +58,5 @@ class SubjectProvider(CategoryProvider):
 
 
 register(SubjectProvider("7ano:historia-7", historia7))
+register(SubjectProvider("7ano:ciencias-naturais-7", ciencias7))
+register(SubjectProvider("7ano:matematica-7", matematica7))
