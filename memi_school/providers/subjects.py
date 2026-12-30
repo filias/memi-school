@@ -8,6 +8,7 @@ from memi_school.categories import (
     ciencias7,
     fisica7,
     fisicoquimica7,
+    frances7,
     geografia7,
     historia7,
     ingles7,
@@ -24,7 +25,7 @@ class SubjectProvider(CategoryProvider):
     article's own won't do. The themes are the category's filter.
 
     Optional: ``module.WIKI_LANG`` (default ``"pt"``), the Wikipedia the
-    articles are in (Inglês reads English Wikipedia), and ``module.QUESTION``,
+    articles are in (Inglês and Francês read theirs), and ``module.QUESTION``,
     what the card asks (default "o que é?"; authors ask "quem é?").
     """
 
@@ -75,9 +76,9 @@ class SubjectProvider(CategoryProvider):
     def get_details(self, item):
         if self.lang == "pt":
             return super().get_details(item)
-        # Inglês: the English article itself. The engine would hand over its
-        # Portuguese edition (the game's language), and reading it in English
-        # is the point.
+        # Inglês, Francês: the article in that language itself. The engine
+        # would hand over its Portuguese edition (the game's language), and
+        # reading it in English or French is the point.
         article = images.get_wikipedia_article(self._article(item), self.lang)
         if not article or not article["intro"]:
             return None
@@ -95,5 +96,6 @@ register(SubjectProvider("7ano:fisico-quimica-7", fisicoquimica7))
 register(SubjectProvider("7ano:educacao-visual-7", visual7))
 register(SubjectProvider("7ano:portugues-7", portugues7))
 register(SubjectProvider("7ano:ingles-7", ingles7))
+register(SubjectProvider("7ano:frances-7", frances7))
 register(SubjectProvider("7ano:educacao-fisica-7", fisica7))
 register(SubjectProvider("7ano:tic-7", tic7))

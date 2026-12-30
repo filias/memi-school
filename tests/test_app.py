@@ -13,6 +13,7 @@ from memi_school.categories import (
     ciencias7,
     fisica7,
     fisicoquimica7,
+    frances7,
     geografia7,
     historia7,
     ingles7,
@@ -24,7 +25,7 @@ from memi_school.categories import (
 
 SUBJECTS = [
     historia7, ciencias7, matematica7, geografia7, fisicoquimica7, visual7,
-    portugues7, ingles7, fisica7, tic7,
+    portugues7, ingles7, frances7, fisica7, tic7,
 ]
 STATIC = pathlib.Path(__file__).resolve().parent.parent / "static"
 
@@ -59,6 +60,7 @@ def test_categories_and_pages():
         "educacao-visual-7",
         "portugues-7",
         "ingles-7",
+        "frances-7",
         "educacao-fisica-7",
         "tic-7",
     ):

@@ -52,4 +52,9 @@ DESCRIPTIONS = {
         "redes e internet, segurança digital e as ferramentas para criar e "
         "programar."
     ),
+    "7ano:frances-7": (
+        "Révise le français du 7.º ano avec {count} images : Paris et la "
+        "France, la francophonie, la nourriture, l'école et la maison, les "
+        "fêtes. Réponses en français."
+    ),
 }

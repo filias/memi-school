@@ -11,7 +11,7 @@ the theme they're on.
 
 ## Subjects
 
-- **7.º ano**: Português, Inglês, História, Geografia, Ciências Naturais,
+- **7.º ano**: Português, Inglês, Francês, História, Geografia, Ciências Naturais,
   Físico-Química, Matemática, Educação Visual, Educação Física, TIC.
 
 Each subject is one module in `memi_school/categories/`:
@@ -21,7 +21,7 @@ Each subject is one module in `memi_school/categories/`:
   the details come from the article.
 - `FILES`: a Commons file to show instead, where the article's picture gives
   the answer away, shows something else or is missing.
-- Optional: `WIKI_LANG` (Inglês reads English Wikipedia), `QUESTION` (authors
+- Optional: `WIKI_LANG` (Inglês and Francês read their own Wikipedia), `QUESTION` (authors
   ask "quem é?"), `LIGHT` (transparent pictures shown on a white card).
 
 Matemática's formulas and figures are drawn locally:

@@ -17,6 +17,7 @@ config = MemiConfig(
     subtitle="estuda com imagens",
     description=(
         "Quiz de imagens grátis para estudar o 7.º ano: Português, Inglês, "
+        "Francês, "
         "História, Geografia, Ciências Naturais, Físico-Química, Matemática, "
         "Educação Visual, Educação Física e TIC, tema a tema. Sem conta."
     ),
@@ -102,6 +103,7 @@ config = MemiConfig(
         "educacao-visual-7": "educação visual",
         "portugues-7": "português",
         "ingles-7": "inglês",
+        "frances-7": "francês",
         "educacao-fisica-7": "educação física",
         "tic-7": "TIC",
     },
