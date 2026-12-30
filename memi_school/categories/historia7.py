@@ -93,5 +93,7 @@ FILES = {
     "Cristograma": "Simple Labarum2.svg",
     # A Portuguese one, not the article's engraving of a punishment.
     "Pelourinho": "Pelourinho de Lisboa.jpg",
+    # The article's engraving has his name printed under it.
+    "Nuno Álvares Pereira": "Condestavel-1554.jpg",
 }
 
