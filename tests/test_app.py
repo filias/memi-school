@@ -11,6 +11,7 @@ from memi_engine import registry
 from memi_school.app import app
 from memi_school.categories import (
     ciencias7,
+    cidadania7,
     fisica7,
     fisicoquimica7,
     frances7,
@@ -25,7 +26,7 @@ from memi_school.categories import (
 
 SUBJECTS = [
     historia7, ciencias7, matematica7, geografia7, fisicoquimica7, visual7,
-    portugues7, ingles7, frances7, fisica7, tic7,
+    portugues7, ingles7, frances7, fisica7, tic7, cidadania7,
 ]
 STATIC = pathlib.Path(__file__).resolve().parent.parent / "static"
 

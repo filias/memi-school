@@ -6,6 +6,7 @@ from memi_engine import CategoryProvider, images, register
 
 from memi_school.categories import (
     ciencias7,
+    cidadania7,
     fisica7,
     fisicoquimica7,
     frances7,
@@ -99,3 +100,4 @@ register(SubjectProvider("7ano:ingles-7", ingles7))
 register(SubjectProvider("7ano:frances-7", frances7))
 register(SubjectProvider("7ano:educacao-fisica-7", fisica7))
 register(SubjectProvider("7ano:tic-7", tic7))
+register(SubjectProvider("7ano:cidadania-7", cidadania7))

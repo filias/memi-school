@@ -19,7 +19,7 @@ config = MemiConfig(
         "Quiz de imagens grátis para estudar o 7.º ano: Português, Inglês, "
         "Francês, "
         "História, Geografia, Ciências Naturais, Físico-Química, Matemática, "
-        "Educação Visual, Educação Física e TIC, tema a tema. Sem conta."
+        "Educação Visual, Educação Física, TIC e Cidadania, tema a tema. Sem conta."
     ),
     home_title="memi escola — estuda o 7.º ano com imagens",
     category_title="{category} — quiz de imagens | {title}",
@@ -106,6 +106,7 @@ config = MemiConfig(
         "frances-7": "francês",
         "educacao-fisica-7": "educação física",
         "tic-7": "TIC",
+        "cidadania-7": "cidadania",
     },
 )
 

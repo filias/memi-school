@@ -57,4 +57,9 @@ DESCRIPTIONS = {
         "France, la francophonie, la nourriture, l'école et la maison, les "
         "fêtes. Réponses en français."
     ),
+    "7ano:cidadania-7": (
+        "Revê Cidadania e Desenvolvimento do 7.º ano com {count} imagens: "
+        "direitos humanos, igualdade, as instituições da democracia, a "
+        "Europa e a ONU, o ambiente, a saúde, a segurança e o dinheiro."
+    ),
 }

@@ -12,7 +12,8 @@ the theme they're on.
 ## Subjects
 
 - **7.º ano**: Português, Inglês, Francês, História, Geografia, Ciências Naturais,
-  Físico-Química, Matemática, Educação Visual, Educação Física, TIC.
+  Físico-Química, Matemática, Educação Visual, Educação Física, TIC,
+  Cidadania e Desenvolvimento.
 
 Each subject is one module in `memi_school/categories/`:
 
