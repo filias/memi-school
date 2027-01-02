@@ -54,6 +54,21 @@ config = MemiConfig(
         resumo da Wikipédia; <em>saber mais</em> abre o artigo todo. Sem
         contas, sem pontuação, sem limite de tempo.</p>
 
+        <h2>Partilha e desafia os amigos</h2>
+        <p>Qualquer carta pode ser enviada a alguém: o botão de partilhar está
+        mesmo ao lado da pergunta.</p>
+        <ul>
+            <li><strong>desafiar um amigo:</strong> envia a carta sem a resposta.
+            Quem a recebe vê a imagem e a pergunta e tem de adivinhar antes de a
+            revelar &mdash; ideal para uma carta que te deixou a pensar, ou uma
+            em que apostas que não vão acertar.</li>
+            <li><strong>partilhar a resposta:</strong> depois de revelar, envia a
+            carta com a resposta, para passares a alguém o que acabaste de
+            aprender.</li>
+        </ul>
+        <p>O link abre diretamente nessa carta, com a imagem na pré-visualização
+        do WhatsApp, do Signal e afins. Sem registo de nenhum dos lados.</p>
+
         <h2>Porque funciona</h2>
         <p>Tentar lembrar antes de ver a resposta (a <em>recordação
         ativa</em>) fixa melhor do que reler, e as imagens lembram-se
